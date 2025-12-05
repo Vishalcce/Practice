@@ -1,0 +1,49 @@
+// Java Code - finding cost in Binary tree using LCA PATTERN
+
+import java.util.*;
+
+class Main {
+    public static void main(String[] args) {
+        Scanner s = new Scanner(System.in);
+        System.out.println("Enter the N Value: ");
+        int n = s.nextInt();
+        int max = 0;
+        int[][] op = new int[n][4];
+        for(int i = 0 ; i<n ;i++){
+            op[i][0] = s.nextInt();
+            op[i][1] = s.nextInt();
+            op[i][2] = s.nextInt();
+            op[i][3] = s.nextInt();
+            max= Math.max(max,Math.max(op[i][1],op[i][2]));
+        }
+        int[][] dist = new int[max+1][max+1];
+        int i =0;
+        int total = 0;
+        while(i < n){
+            int oper = op[i][0];
+            int from = op[i][1];
+            int to = op[i][2];
+            int cost = op[i][3];
+            int sum =0;
+            while( from != to ){
+                if(from>to){
+                    dist[from/2][from] +=cost;
+                    dist[from][from/2] += cost;
+                    sum+=dist[from][from/2];
+                    from/=2;
+                }
+                else{
+                    dist[to/2][to] += cost;
+                    dist[to][to/2] += cost;
+                    sum+=dist[to][to/2];
+                    to/=2;
+                }
+            }
+            if(oper == 2){
+                total+=sum;
+            }
+            i++;
+        }
+        System.out.println("Total Cost : "+total);
+    }
+}
